@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
 import BodyMapSVG from '../components/BodyMapSVG'
+import Figure from '../components/Figure'
 import { organs, getOrgan } from '../data/organs'
 import { articles } from '../data/articles'
+import { IMAGES_READY, imageByKey, organImageKey } from '../data/images'
 
 const organTopic: Record<string, string> = {
   brain: 'brain-nervous', eyes: 'senses', thyroid: 'super-organs', lungs: 'respiratory',
@@ -19,13 +21,17 @@ export default function BodyMapPage() {
     ...articles.filter((a) => a.topicId === organTopic[organ.id]),
     ...articles.filter((a) => a.title.includes(organ.name) && a.topicId !== organTopic[organ.id]),
   ].filter((a, i, arr) => arr.findIndex((x) => x.id === a.id) === i).slice(0, 3)
+  const organImg = imageByKey(organImageKey[organ.id] ?? '')
 
   return (
     <>
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '人体探索地图' }]} />
-          <span className="eyebrow">🗺️ 核心互动功能</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🗺️</span>
+            <span className="eyebrow">人体探索地图 · ORGAN ATLAS</span>
+          </div>
           <h1>可点击的人体探索地图</h1>
           <p>点击身体上的器官，查看它的位置、功能、工作原理和有趣的冷知识。一起认识身体里的每个英雄！</p>
         </div>
@@ -33,7 +39,14 @@ export default function BodyMapPage() {
 
       <section className="section">
         <div className="container">
-          <div className="map-layout">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">ORGAN ATLAS / {String(organs.length).padStart(2, '0')}</div>
+              <h2>器官档案</h2>
+            </div>
+            <div className="side">点击圆点选择</div>
+          </div>
+          <div className="map-layout" style={{ marginTop: 28 }}>
             <div className="body-map-wrap">
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 16 }}>
                 {organs.map((o) => (
@@ -59,6 +72,10 @@ export default function BodyMapPage() {
                 </div>
               </div>
 
+              {IMAGES_READY && organImg && (
+                <Figure asset={organImg} className="organ-figure" showCaption={false} />
+              )}
+
               <div className="organ-section">
                 <h4>📍 位置</h4>
                 <p>{organ.location}</p>
@@ -82,7 +99,9 @@ export default function BodyMapPage() {
               {related.length > 0 && (
                 <div className="organ-section">
                   <h4>📚 相关知识文章</h4>
-                  {related.map((a) => <Link key={a.id} to={`/article/${a.id}`} style={{ display: 'block', padding: '6px 0', color: 'var(--primary)', fontWeight: 700, fontSize: 14 }}>{a.emoji} {a.title} →</Link>)}
+                  <div className="related-links">
+                    {related.map((a) => <Link key={a.id} to={`/article/${a.id}`}>{a.emoji} {a.title} →</Link>)}
+                  </div>
                 </div>
               )}
             </div>

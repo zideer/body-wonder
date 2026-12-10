@@ -1,144 +1,277 @@
 import { Link } from 'react-router-dom'
-import Hero from '../components/Hero'
-import TopicCard from '../components/TopicCard'
-import ArticleCard from '../components/ArticleCard'
 import { topics } from '../data/topics'
 import { articles } from '../data/articles'
 import { dailyFact } from '../data/funFacts'
+import { experiments } from '../data/experiments'
 import { useProgress } from '../hooks/useProgress'
+import type { Article } from '../data/types'
+
+const byId = (id: string) => articles.find((a) => a.id === id)
+const pickArticles = (ids: string[]) =>
+  ids.map(byId).filter((a): a is Article => Boolean(a))
+const topicOf = (topicId: string) => topics.find((t) => t.id === topicId)
+
+const coverIds = ['a-heart-01', 'a-lung-01', 'a-immune-01']
+const readingIds = ['a-life-09', 'a-sense-12', 'a-sleep-10']
 
 const bodyTalk = [
-  { who: '心脏', emoji: '❤️', quote: '我每天都在努力工作！一天跳动约 10 万次，从不停歇。', color: '#FF5C5C' },
-  { who: '大脑', emoji: '🧠', quote: '你看到的、想到的，都有我的参与！我里面住着 860 亿个神经元。', color: '#A78BFA' },
-  { who: '胃', emoji: '🫃', quote: '吃进去的食物，就交给我处理吧！我会把它们搅拌成食糜。', color: '#F59E0B' },
-  { who: '皮肤', emoji: '🛡️', quote: '我可是你身体最大的器官之一！我像盔甲一样保护着你。', color: '#F472B6' },
+  { who: '心脏', emoji: '❤️', quote: '我一天大约跳动十万次。你睡着的时候，我也在认真上班。' },
+  { who: '大脑', emoji: '🧠', quote: '你看到的、想到的、记住的，都有我的参与。我这里住着约 860 亿个神经元。' },
+  { who: '胃', emoji: '🫃', quote: '食物交给我，我会用肌肉把它们搅拌成食糜，再一点点送进小肠。' },
+  { who: '皮肤', emoji: '🛡️', quote: '我是身体最大的器官，像一件会自己修复的盔甲，替你挡住外面的世界。' },
 ]
 
-const roadmap = [
-  { emoji: '🏠', title: '探索入口', desc: '从首页出发，选择你感兴趣的主题馆。' },
-  { emoji: '📖', title: '阅读知识', desc: '阅读有趣的故事，认识身体的每个部分。' },
-  { emoji: '🔬', title: '动手实验', desc: '在家做安全又好玩的科学小实验。' },
-  { emoji: '🏆', title: '闯关拿徽章', desc: '回答问题，收集星星，解锁探险徽章。' },
+const systems = [
+  { id: 'heart-blood', glyph: '❤️', desc: '心脏泵血，血管把氧气和营养送到每个细胞。' },
+  { id: 'respiratory', glyph: '🫁', desc: '从鼻腔到肺泡，一次次呼吸完成气体交换。' },
+  { id: 'digestive', glyph: '🍎', desc: '把食物拆成小分子，变成身体能用的能量。' },
+  { id: 'brain-nervous', glyph: '🧠', desc: '思考、记忆、指挥动作，是全身的司令部。' },
+  { id: 'skeletal-muscle', glyph: '🦴', desc: '骨骼支撑身体，肌肉让每一次动作成为可能。' },
+  { id: 'immune', glyph: '🛡️', desc: '一道看不见的防线，日夜抵御病原体。' },
 ]
 
-const features = [
-  { to: '/body-map', emoji: '🗺️', title: '可点击的人体地图', desc: '点一点心脏、肺、胃、大脑，看看它们在哪里、做什么。', grad: 'linear-gradient(135deg,#0A84FF,#5AC8FA)' },
-  { to: '/timeline', emoji: '🤰', title: '生命成长时间轴', desc: '从受精卵到出生，按孕周看看宝宝如何一步步长大。', grad: 'linear-gradient(135deg,#FF6B9D,#FFB3C6)' },
-  { to: '/journey', emoji: '🍎', title: '食物旅行记', desc: '跟着一口苹果，走完从嘴巴到肠道的奇妙旅程。', grad: 'linear-gradient(135deg,#F59E0B,#FFD60A)' },
+const numbers = [
+  { value: '37 万亿', label: 'Cells', desc: '构成一个身体的细胞数量。' },
+  { value: '206', label: 'Bones', desc: '成年人骨骼的总数。' },
+  { value: '860 亿', label: 'Neurons', desc: '大脑里神经元的近似数量。' },
+  { value: '10 万', label: 'Beats / day', desc: '心脏一天大约跳动的次数。' },
 ]
 
 export default function Home() {
   const fact = dailyFact()
   const { progress } = useProgress()
-  const recommended = articles.slice(0, 3)
+
+  const featured = byId('a-brain-01') ?? articles[0]
+  const featuredTopic = topicOf(featured.topicId)
+  const featuredCount = articles.filter((a) => a.topicId === featured.topicId).length
+  const coverLines = pickArticles(coverIds)
+  const recommended = pickArticles(readingIds)
+  const topExperiments = experiments.slice(0, 3)
 
   return (
-    <>
-      <Hero />
+    <div className="issue">
+      <div className="issue-inner">
+        <header className="issue-masthead">
+          <div className="row">
+            <div className="brand-lockup">
+              <b>BodyWonder</b>
+              <span>人体探索志</span>
+            </div>
+            <div>第 02 期 · 2026 春季刊</div>
+            <div>12 大主题馆 · {articles.length} 篇文章</div>
+          </div>
+        </header>
 
-      <section className="section" id="topics">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 40 }}>
-            <span className="eyebrow">12 大探索主题馆</span>
-            <h2 className="section-title">选择一个主题，开始探索</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>从生命的诞生到身体的超级器官，每一馆都有 8 个知识章节等你发现。</p>
-          </div>
-          <div className="topic-grid">
-            {topics.map((t) => <TopicCard key={t.id} topic={t} />)}
-          </div>
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Link to="/topics" className="btn btn-outline">查看全部主题馆 →</Link>
-          </div>
-        </div>
-      </section>
+        <section className="issue-cover">
+          <Link
+            to={`/article/${featured.id}`}
+            className="cover-story"
+            style={{ background: featuredTopic?.gradient }}
+          >
+            <span className="cover-watermark" aria-hidden>{featured.emoji}</span>
+            <div className="cover-body">
+              <span className="cover-kicker">本期封面故事 · {featuredTopic?.title}</span>
+              <h1 className="cover-title">{featured.title}</h1>
+              <p className="cover-standfirst">{featured.lead}</p>
+              <div className="cover-meta">
+                <span>阅读 {featured.readMinutes} 分钟</span>
+                <span>{featuredCount} 篇章节</span>
+                <span>适读 6–12 岁</span>
+              </div>
+            </div>
+          </Link>
 
-      <section className="section section-tint">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 36 }}>
-            <span className="eyebrow">💬 特别栏目</span>
-            <h2 className="section-title">假如你的身体会说话</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>听听身体里的重要成员，想对你说些什么。</p>
+          <aside className="cover-lines">
+            <div className="cl-head">本期要目 / In this issue</div>
+            {coverLines.map((a, i) => (
+              <Link className="cover-line" key={a.id} to={`/article/${a.id}`}>
+                <span className="no">{String(i + 2).padStart(2, '0')}</span>
+                <h3>{a.title}</h3>
+                <p>{topicOf(a.topicId)?.title} · {a.readMinutes} 分钟</p>
+              </Link>
+            ))}
+          </aside>
+        </section>
+
+        <section className="issue-note">
+          <div className="note-label">
+            编者的话
+            <strong>从身体出发，<br />认识整个世界</strong>
           </div>
-          <div className="talk-grid">
+          <p className="note-text">
+            一个孩子最早的好奇，往往从自己开始：心跳为什么会在紧张时加快？吃下去的食物去了哪里？
+            这一期，我们把人体拆成十二个可以走进去的房间，用故事、数字和可以动手的小实验，
+            陪你把“我”这本书，一页一页读下去。
+          </p>
+          <div className="note-stats">
+            <div><span>知识文章</span><b>{articles.length} 篇</b></div>
+            <div><span>互动问答</span><b>108 道</b></div>
+            <div><span>人体冷知识</span><b>102 条</b></div>
+            <div><span>家庭实验</span><b>{experiments.length} 个</b></div>
+          </div>
+        </section>
+
+        <section className="issue-section">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">02 / Contents</div>
+              <h2>本期目录</h2>
+            </div>
+            <div className="side">十二个主题馆 · 按序号探索</div>
+          </div>
+          <div className="toc-grid">
+            {topics.map((t) => {
+              const count = articles.filter((a) => a.topicId === t.id).length
+              return (
+                <Link className="toc-row" key={t.id} to={`/topic/${t.id}`}>
+                  <span className="no">{t.number}</span>
+                  <span className="t">{t.emoji} {t.title}<em>{t.subtitle}</em></span>
+                  <span className="leader" aria-hidden />
+                  <span className="pages">{count} 篇</span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="issue-section" style={{ paddingTop: 0 }}>
+          <div className="sec-head">
+            <div>
+              <div className="kicker">03 / Feature</div>
+              <h2>身体里的六套系统</h2>
+            </div>
+            <Link to="/body-map" className="side" style={{ color: 'var(--primary)' }}>
+              打开人体地图 →
+            </Link>
+          </div>
+          <div className="spread-grid">
+            {systems.map((s, i) => {
+              const topic = topicOf(s.id)
+              if (!topic) return null
+              return (
+                <Link className="spread-cell" key={s.id} to={`/topic/${topic.id}`}>
+                  <div className="idx">FIG. {String(i + 1).padStart(2, '0')}</div>
+                  <span className="glyph" aria-hidden>{s.glyph}</span>
+                  <h3>{topic.title}</h3>
+                  <p>{s.desc}</p>
+                  <span className="go">进入探索 →</span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="issue-section">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">04 / Column</div>
+              <h2>假如身体会说话</h2>
+            </div>
+            <div className="side">特别专栏 · 四位住客的来信</div>
+          </div>
+          <div className="qa-grid">
             {bodyTalk.map((b) => (
-              <div className="talk-card" key={b.who} style={{ borderTopColor: b.color }}>
-                <span className="who-emoji">{b.emoji}</span>
-                <div className="who" style={{ color: b.color }}>{b.who}说：</div>
-                <div className="quote">“{b.quote}”</div>
+              <article className="qa" key={b.who}>
+                <span className="mark" aria-hidden>“</span>
+                <p className="quote">{b.quote}</p>
+                <div className="who"><b>{b.emoji} {b.who}</b> · 身体住客</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="issue-section" style={{ paddingTop: 0 }}>
+          <div className="numbers">
+            {numbers.map((n) => (
+              <div className="num-cell" key={n.label}>
+                <b>{n.value}</b>
+                <span>{n.label}</span>
+                <p>{n.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="feature-grid">
-            {features.map((f) => (
-              <Link to={f.to} key={f.to} className="feature-card" style={{ background: f.grad }}>
-                <div>
-                  <div className="big-emoji">{f.emoji}</div>
-                  <h3>{f.title}</h3>
-                  <p>{f.desc}</p>
-                </div>
-                <div style={{ fontWeight: 800, marginTop: 20 }}>立即体验 →</div>
+        <section className="issue-section">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">06 / Workshop</div>
+              <h2>家庭实验手册</h2>
+            </div>
+            <Link to="/experiments" className="side" style={{ color: 'var(--primary)' }}>
+              全部 {experiments.length} 个实验 →
+            </Link>
+          </div>
+          <div className="lab-grid">
+            {topExperiments.map((e, i) => (
+              <Link className="lab-card" key={e.id} to="/experiments">
+                <div className="no">实验 {String(i + 1).padStart(2, '0')}</div>
+                <span className="glyph" aria-hidden>{e.emoji}</span>
+                <h3>{e.title}</h3>
+                <div className="meta">{e.duration} · {e.ageRange}</div>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section section-tint">
-        <div className="container">
-          <div className="roadmap">
-            {roadmap.map((r, i) => (
-              <div className="roadmap-step" key={r.title}>
-                <div className="step-num">{i + 1}</div>
-                <div style={{ fontSize: 28, marginBottom: 8 }}>{r.emoji}</div>
-                <h4>{r.title}</h4>
-                <p>{r.desc}</p>
-              </div>
+        <section className="issue-section">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">07 / Test</div>
+              <h2>冷知识与闯关</h2>
+            </div>
+            <div className="side">读完这一期，来测一测</div>
+          </div>
+          <div className="duo">
+            <div className="duo-panel fact">
+              <div className="kicker">今日冷知识</div>
+              <span className="glyph-bg" aria-hidden>{fact.emoji}</span>
+              <h3>{fact.question}</h3>
+              <p>{fact.answer}</p>
+              <Link to="/fun-facts" className="btn btn-outline duo-cta">翻阅全部冷知识</Link>
+            </div>
+            <div className="duo-panel">
+              <div className="kicker">知识闯关</div>
+              <span className="glyph-bg" aria-hidden>🧠</span>
+              <h3>你已经收集了 {progress.stars} 颗星</h3>
+              <p>108 道趣味问答，答对就能点亮星星、收集徽章。从你最感兴趣的主题开始吧。</p>
+              <Link to="/quiz" className="btn btn-primary duo-cta">开始闯关 →</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="issue-section">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">08 / Reading</div>
+              <h2>继续阅读</h2>
+            </div>
+            <Link to="/topics" className="side" style={{ color: 'var(--primary)' }}>
+              全部章节 →
+            </Link>
+          </div>
+          <div className="read-grid">
+            {recommended.map((a) => (
+              <Link className="read-item" key={a.id} to={`/article/${a.id}`}>
+                <div className="kicker">{topicOf(a.topicId)?.title} · {a.readMinutes} 分钟</div>
+                <h3>{a.title}</h3>
+                <p>{a.lead}</p>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="map-layout">
-            <div className="fact-box">
-              <div className="label">🌟 今日人体冷知识</div>
-              <div style={{ fontSize: 48, margin: '12px 0' }}>{fact.emoji}</div>
-              <h3 style={{ fontSize: 24, marginBottom: 12 }}>{fact.question}</h3>
-              <p style={{ color: 'var(--ink-2)', lineHeight: 1.8 }}>{fact.answer}</p>
-              <div style={{ marginTop: 20 }}>
-                <Link to="/fun-facts" className="btn btn-orange btn-sm">查看更多冷知识 →</Link>
-              </div>
-            </div>
-            <div className="card">
-              <div className="label" style={{ color: 'var(--primary)', fontWeight: 900, fontSize: 13, marginBottom: 12 }}>🧠 趣味人体知识问答</div>
-              <h3 style={{ fontSize: 22, marginBottom: 12 }}>来测测你了解多少？</h3>
-              <p style={{ color: 'var(--ink-2)', marginBottom: 20 }}>50+ 道趣味题目，答对就能收集星星和徽章。你已经拥有 <strong style={{ color: 'var(--primary)' }}>{progress.stars} ⭐</strong>！</p>
-              <Link to="/quiz" className="btn btn-primary">开始知识闯关 →</Link>
-            </div>
+        <footer className="issue-end">
+          <div>
+            <div className="next">下一期 · 仍在身体里</div>
+            <h2>每一次好奇，都是一次探险。</h2>
           </div>
-        </div>
-      </section>
-
-      <section className="section section-tint">
-        <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
-            <div>
-              <span className="eyebrow">📚 推荐阅读</span>
-              <h2 className="section-title">从这些故事开始</h2>
-            </div>
-            <Link to="/topics" className="btn btn-outline btn-sm">全部章节 →</Link>
+          <div className="actions">
+            <Link to="/topics" className="btn btn-primary">进入主题馆</Link>
+            <Link to="/body-map" className="btn btn-outline">打开人体地图</Link>
           </div>
-          <div className="article-grid">
-            {recommended.map((a) => <ArticleCard key={a.id} article={a} topic={topics.find((t) => t.id === a.topicId)} />)}
-          </div>
-        </div>
-      </section>
-    </>
+        </footer>
+      </div>
+    </div>
   )
 }

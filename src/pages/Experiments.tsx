@@ -14,7 +14,10 @@ export default function Experiments() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '家庭科学实验室' }]} />
-          <span className="eyebrow">🔬 家庭科学实验室</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🔬</span>
+            <span className="eyebrow">家庭科学实验室 · LAB MANUAL</span>
+          </div>
           <h1>在家也能做的人体科学实验</h1>
           <p>简单、安全、有趣！用家里的常见材料，亲手揭开身体的科学秘密。（请在成人监护下进行）</p>
         </div>
@@ -22,26 +25,33 @@ export default function Experiments() {
 
       <section className="section">
         <div className="container">
-          <div className="map-layout">
+          <div className="sec-head">
             <div>
-              <div className="feature-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}>
-                {experiments.map((e) => (
+              <div className="kicker">LAB MANUAL / {String(experiments.length).padStart(2, '0')}</div>
+              <h2>挑一个实验开始</h2>
+            </div>
+            <div className="side">请在成人监护下进行</div>
+          </div>
+          <div className="map-layout" style={{ marginTop: 28 }}>
+            <div>
+              <div className="lab-list">
+                {experiments.map((e, i) => (
                   <button
                     key={e.id}
-                    className="card card-hover"
+                    className={`lab-pick${active === e.id ? ' active' : ''}`}
                     onClick={() => setActive(e.id)}
-                    style={{ textAlign: 'left', border: active === e.id ? '2px solid var(--primary)' : '2px solid transparent' }}
                   >
-                    <div style={{ fontSize: 36 }}>{e.emoji}</div>
-                    <h3 style={{ fontSize: 16, margin: '8px 0' }}>{e.title}</h3>
-                    <div style={{ fontSize: 12, color: 'var(--muted)' }}>⏱ {e.duration} · {e.ageRange}</div>
-                    {progress.completedExperiments.includes(e.id) && <div style={{ fontSize: 12, color: '#1B7A3D', marginTop: 6 }}>✅ 已完成</div>}
+                    <div className="no">实验 {String(i + 1).padStart(2, '0')}</div>
+                    <div style={{ fontSize: 30, margin: '10px 0 8px' }}>{e.emoji}</div>
+                    <h3 style={{ fontSize: 15, margin: '0 0 6px' }}>{e.title}</h3>
+                    <div style={{ fontSize: 11, color: 'var(--ink-soft)' }}>⏱ {e.duration} · {e.ageRange}</div>
+                    {progress.completedExperiments.includes(e.id) && <div style={{ fontSize: 11, color: '#1B7A3D', marginTop: 6, fontWeight: 800 }}>✅ 已完成</div>}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="card" key={exp.id} style={{ animation: 'fadeUp 0.4s ease' }}>
+            <div className="card lab-detail" key={exp.id} style={{ animation: 'fadeUp 0.4s ease' }}>
               <div style={{ fontSize: 64, textAlign: 'center' }}>{exp.emoji}</div>
               <h2 style={{ fontSize: 26, textAlign: 'center', margin: '8px 0 16px' }}>{exp.title}</h2>
               <p style={{ color: 'var(--ink-2)', marginBottom: 20 }}>{exp.description}</p>

@@ -31,7 +31,10 @@ export default function EmbryoTimeline() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '主题馆', to: '/topics' }, { label: '生命从哪里来？', to: '/topic/life-origin' }, { label: '成长时间轴' }]} />
-          <span className="eyebrow">🤰 核心互动功能</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🤰</span>
+            <span className="eyebrow">成长时间轴 · GROWTH TIMELINE</span>
+          </div>
           <h1>宝宝在妈妈肚子里的成长时间轴</h1>
           <p>选择一个孕周，看看宝宝如何从一个小细胞，一步步长成准备好见面小生命。</p>
         </div>
@@ -39,7 +42,15 @@ export default function EmbryoTimeline() {
 
       <section className="section">
         <div className="container">
-          <div className="info-box" style={{ marginBottom: 28 }}>
+          <div className="sec-head">
+            <div>
+              <div className="kicker">WEEK BY WEEK / {stages.length}</div>
+              <h2>选择一个孕周</h2>
+            </div>
+            <div className="side">孕 1 – 40 周</div>
+          </div>
+
+          <div className="info-box" style={{ margin: '24px 0 0' }}>
             <strong>📌 重要说明</strong>
             <p style={{ marginTop: 6 }}>医学上的孕周通常从<strong>末次月经第一天</strong>开始计算，比受精时间早约 2 周。因此“孕 4 周”时，宝宝实际发育约 2 周。本时间轴采用医学孕周标准。</p>
           </div>
@@ -55,15 +66,15 @@ export default function EmbryoTimeline() {
           <div className="timeline-display" key={s.week} style={{ animation: 'fadeUp 0.4s ease' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
               <span className="badge-chip">{s.phase}</span>
-              <span style={{ fontWeight: 800, color: 'var(--primary)' }}>孕 {s.week} 周</span>
+              <span style={{ fontWeight: 900, letterSpacing: '0.08em', color: 'var(--primary)' }}>孕 {s.week} 周</span>
             </div>
             <div className="timeline-emoji">{s.emoji}</div>
             <div className="timeline-info">
               <h2 style={{ textAlign: 'center' }}>{s.title}</h2>
-              <div style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: 24 }}>身长约 {s.size}</div>
-              <h4 style={{ marginBottom: 12 }}>✨ 这一周的变化</h4>
+              <div className="timeline-size">身长 {s.size}</div>
+              <h4>✨ 这一周的变化</h4>
               <ul style={{ paddingLeft: 20 }}>
-                {s.changes.map((c, i) => <li key={i} style={{ color: 'var(--ink-2)', marginBottom: 8 }}>{c}</li>)}
+                {s.changes.map((c, i) => <li key={i}>{c}</li>)}
               </ul>
               <div className="fact-box" style={{ marginTop: 20 }}>
                 <div className="label">💡 科学小知识</div>
@@ -76,9 +87,9 @@ export default function EmbryoTimeline() {
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: 24, color: 'var(--muted)', fontSize: 13 }}>
+          <p className="page-note">
             本内容采用科学、适龄的教育方式呈现，参考资料：美国妇产科医师学会（ACOG）、NIH 儿童健康资料。
-          </div>
+          </p>
         </div>
       </section>
     </>

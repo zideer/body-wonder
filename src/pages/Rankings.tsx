@@ -29,24 +29,35 @@ export default function Rankings() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '人体器官排行榜' }]} />
-          <span className="eyebrow">🏆 人体器官排行榜</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🏆</span>
+            <span className="eyebrow">人体器官排行榜 · RECORDS</span>
+          </div>
           <h1>身体里的“之最”</h1>
           <p>最大、最小、最强、最忙碌……认识身体器官的“冠军们”！</p>
         </div>
       </div>
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 24 }}>
+          <div className="sec-head">
+            <div>
+              <div className="kicker">BODY RECORDS / {String(groups.length).padStart(2, '0')}</div>
+              <h2>身体记录保持者</h2>
+            </div>
+            <div className="side">前 3 名</div>
+          </div>
+          <div className="ranking-grid" style={{ marginTop: 28 }}>
             {groups.map((g) => (
-              <div className="card" key={g.title}>
-                <h2 style={{ fontSize: 22, marginBottom: 16, color: g.color }}>{g.emoji} {g.title}</h2>
+              <div className="rank-card" key={g.title} style={{ borderTop: `6px solid ${g.color}` }}>
+                <h2><span className="rank-dot" style={{ background: g.color }} />{g.title}</h2>
+                <div className="rank-sub">{g.emoji} 冠军榜</div>
                 {g.items.map((item, i) => (
-                  <div key={item.name} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '14px 0', borderTop: i === 0 ? 'none' : '1px solid var(--line)' }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 12, background: `${g.color}22`, color: g.color, display: 'grid', placeItems: 'center', fontWeight: 900, flexShrink: 0 }}>{i + 1}</div>
+                  <div className="rank-item" key={item.name}>
+                    <div className="no">{i + 1}</div>
                     <div>
-                      <h4 style={{ fontSize: 16 }}>{item.name}</h4>
-                      <div style={{ fontSize: 13, color: g.color, fontWeight: 800 }}>{item.value}</div>
-                      <div style={{ fontSize: 12, color: 'var(--muted)' }}>{item.note}</div>
+                      <h4>{item.name}</h4>
+                      <div className="val" style={{ color: g.color }}>{item.value}</div>
+                      <div className="note">{item.note}</div>
                     </div>
                   </div>
                 ))}

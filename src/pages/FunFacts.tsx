@@ -14,7 +14,10 @@ export default function FunFacts() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '人体冷知识' }]} />
-          <span className="eyebrow">🌟 人体冷知识</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🌟</span>
+            <span className="eyebrow">人体冷知识 · FUN FACTS</span>
+          </div>
           <h1>每天一个奇妙的人体事实</h1>
           <p>身体里藏着太多令人惊讶的小秘密！点开卡片，看看你能发现多少。</p>
         </div>
@@ -22,18 +25,24 @@ export default function FunFacts() {
 
       <section className="section">
         <div className="container">
-          <div className="tab-bar">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">FUN FACTS / {String(funFacts.length).padStart(2, '0')}</div>
+              <h2>点开看看答案</h2>
+            </div>
+            <div className="side">{filter === '全部' ? '全部分类' : filter}</div>
+          </div>
+          <div className="tab-bar" style={{ margin: '20px 0 24px' }}>
             {categories.map((c) => <button key={c} className={`tab-btn${filter === c ? ' active' : ''}`} onClick={() => setFilter(c)}>{c}</button>)}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 20 }}>
+          <div className="fact-grid">
             {shown.map((f) => {
               const isOpen = open === f.id
               return (
                 <button
                   key={f.id}
-                  className="card"
+                  className={`fact-card${isOpen ? ' open' : ''}`}
                   onClick={() => setOpen(isOpen ? null : f.id)}
-                  style={{ textAlign: 'left', border: isOpen ? '2px solid var(--orange)' : '1px solid var(--line)' }}
                 >
                   <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
                     <span style={{ fontSize: 40 }}>{f.emoji}</span>

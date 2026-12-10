@@ -34,6 +34,10 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-mast">
+          <div className="fm-title">BodyWonder <span>人体探索志</span></div>
+          <div className="fm-meta">2026 春季刊 · 12 大主题馆 · 150 篇文章</div>
+        </div>
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="logo-text">🔬 奇妙人体探险家<small>BODY WONDER</small></div>

@@ -21,20 +21,30 @@ export default function Numbers() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '人体数字博物馆' }]} />
-          <span className="eyebrow">🔢 人体数字博物馆</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🔢</span>
+            <span className="eyebrow">人体数字博物馆 · THE NUMBERS</span>
+          </div>
           <h1>用数字认识你的身体</h1>
           <p>身体里藏着许多惊人的数字。这些数字，能让我们更直观地感受人体的神奇。</p>
         </div>
       </div>
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20 }}>
+          <div className="sec-head">
+            <div>
+              <div className="kicker">THE NUMBERS / {String(numbers.length).padStart(2, '0')}</div>
+              <h2>身体数字档案</h2>
+            </div>
+            <div className="side">科学估算值</div>
+          </div>
+          <div className="num-museum" style={{ marginTop: 28 }}>
             {numbers.map((n) => (
-              <div className="card card-hover" key={n.label} style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 44, marginBottom: 8 }}>{n.emoji}</div>
-                <div style={{ fontSize: 30, fontWeight: 900, color: 'var(--primary)', lineHeight: 1.2 }}>{n.n}</div>
-                <h3 style={{ fontSize: 16, margin: '8px 0' }}>{n.label}</h3>
-                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{n.desc}</p>
+              <div className="num-panel" key={n.label}>
+                <span className="glyph" aria-hidden>{n.emoji}</span>
+                <div className="value">{n.n}</div>
+                <h3>{n.label}</h3>
+                <p>{n.desc}</p>
               </div>
             ))}
           </div>

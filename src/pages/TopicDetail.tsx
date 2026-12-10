@@ -23,15 +23,15 @@ export default function TopicDetail() {
 
   return (
     <>
-      <div className="page-hero" style={{ background: `linear-gradient(180deg, ${topic.color}22 0%, #FAFBFF 100%)` }}>
+      <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '主题馆', to: '/topics' }, { label: topic.title }]} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 8 }}>
-            <span style={{ fontSize: 64 }}>{topic.emoji}</span>
+            <span className="hero-emoji">{topic.emoji}</span>
             <div>
               <span className="eyebrow">TOPIC {topic.number}</span>
               <h1 style={{ fontSize: 'clamp(30px,5vw,48px)' }}>{topic.title}</h1>
-              <div style={{ fontSize: 18, color: 'var(--primary)', fontWeight: 800 }}>{topic.subtitle}</div>
+              <div style={{ fontSize: 18, color: topic.color, fontWeight: 800 }}>{topic.subtitle}</div>
             </div>
           </div>
           <p>{topic.description}</p>
@@ -45,7 +45,13 @@ export default function TopicDetail() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title" style={{ fontSize: 30 }}>知识章节</h2>
+          <div className="sec-head" style={{ marginBottom: 26 }}>
+            <div>
+              <div className="kicker">CHAPTERS / {arts.length}</div>
+              <h2>知识章节</h2>
+            </div>
+            <div className="side">按顺序阅读</div>
+          </div>
           <p className="section-subtitle" style={{ marginBottom: 32 }}>按照顺序阅读，一步步认识这个身体系统的秘密。</p>
           <div className="article-grid">
             {arts.map((a) => <ArticleCard key={a.id} article={a} topic={topic} />)}

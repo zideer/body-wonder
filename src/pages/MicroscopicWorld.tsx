@@ -37,7 +37,10 @@ export default function MicroscopicWorld() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '显微镜下的世界' }]} />
-          <span className="eyebrow">🔬 显微镜下的世界</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🔬</span>
+            <span className="eyebrow">显微镜下的世界 · MICRO ZOO</span>
+          </div>
           <h1>看不见的奇妙微观世界</h1>
           <p>我们的身体里住着无数肉眼看不见的小家伙。走进显微镜下，认识细胞、细菌、病毒和 DNA。</p>
         </div>
@@ -45,21 +48,28 @@ export default function MicroscopicWorld() {
 
       <section className="section">
         <div className="container">
-          <div className="tab-bar">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">MICRO ZOO / {String(items.length).padStart(2, '0')}</div>
+              <h2>显微观察标本</h2>
+            </div>
+            <div className="side">点击标签切换</div>
+          </div>
+          <div className="tab-bar" style={{ margin: '22px 0 26px' }}>
             {items.map((i) => <button key={i.id} className={`tab-btn${active === i.id ? ' active' : ''}`} onClick={() => setActive(i.id)}>{i.emoji} {i.name}</button>)}
           </div>
           <div className="map-layout">
-            <div className="card" style={{ textAlign: 'center', background: `linear-gradient(135deg, ${item.color}22, #fff)` }}>
-              <div style={{ fontSize: 160, lineHeight: 1, margin: '40px 0' }} className="float">{item.emoji}</div>
-              <h2 style={{ fontSize: 28 }}>{item.name}</h2>
-              <div className="badge-chip" style={{ marginTop: 8 }}>📏 {item.size}</div>
+            <div className="card micro-portrait" style={{ borderTop: `8px solid ${item.color}` }}>
+              <div className="micro-glyph float">{item.emoji}</div>
+              <h2>{item.name}</h2>
+              <div className="badge-chip" style={{ marginTop: 12 }}>📏 {item.size}</div>
             </div>
-            <div className="card" key={item.id} style={{ animation: 'fadeUp 0.4s ease' }}>
-              <h2 style={{ fontSize: 26, marginBottom: 16 }}>{item.emoji} 认识{item.name}</h2>
-              <p style={{ color: 'var(--ink-2)', fontSize: 17, lineHeight: 1.8, marginBottom: 24 }}>{item.intro}</p>
-              <h4 style={{ marginBottom: 12 }}>✨ 你知道吗？</h4>
+            <div className="card micro-detail" key={item.id} style={{ animation: 'fadeUp 0.4s ease' }}>
+              <h2>{item.emoji} 认识{item.name}</h2>
+              <p>{item.intro}</p>
+              <h4>✨ 你知道吗？</h4>
               <ul style={{ paddingLeft: 20 }}>
-                {item.facts.map((f, i) => <li key={i} style={{ color: 'var(--ink-2)', marginBottom: 10 }}>{f}</li>)}
+                {item.facts.map((f, i) => <li key={i}>{f}</li>)}
               </ul>
               <div className="info-box" style={{ marginTop: 24 }}>
                 <strong>🔬 观察工具</strong>

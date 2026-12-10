@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
-import { getArticle } from '../data/articles'
+import Figure from '../components/Figure'
+import { getArticle, getArticlesByTopic } from '../data/articles'
 import { getTopic, topics } from '../data/topics'
+import { IMAGES_READY, imageByKey, topicImageKey } from '../data/images'
 import { useProgress } from '../hooks/useProgress'
 import NotFound from './NotFound'
 
@@ -18,9 +20,12 @@ export default function ArticleDetail() {
   if (!article) return <NotFound />
 
   const topic = getTopic(article.topicId)
-  const chapter = topic?.chapters[article.chapterIndex - 1]
-  const nextChapter = topic?.chapters[article.chapterIndex]
+  const topicArts = getArticlesByTopic(article.topicId).sort((a, b) => a.chapterIndex - b.chapterIndex)
+  const idx = topicArts.findIndex((a) => a.id === article.id)
+  const nextArticle = topicArts[idx + 1]
+  const isLastInTopic = idx === topicArts.length - 1
   const read = progress.readArticles.includes(article.id)
+  const heroImg = imageByKey(topicImageKey[article.topicId] ?? '')
 
   return (
     <>
@@ -32,11 +37,16 @@ export default function ArticleDetail() {
             { label: article.title },
           ]} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 12 }}>
-            <span style={{ fontSize: 56 }}>{article.emoji}</span>
+            <span className="hero-emoji">{article.emoji}</span>
             <div>
               <span className="eyebrow">第 {article.chapterIndex} 章 · 约 {article.readMinutes} 分钟</span>
               <h1 style={{ fontSize: 'clamp(28px,4.5vw,42px)' }}>{article.title}</h1>
             </div>
+          </div>
+          <div className="article-byline">
+            <span>文 / <b>BodyWonder 编辑部</b></span>
+            <span>{topic?.title}</span>
+            <span>适读 6–12 岁</span>
           </div>
         </div>
       </div>
@@ -45,10 +55,14 @@ export default function ArticleDetail() {
         <div className="container">
           <div className="article-layout">
             <article className="prose" style={{ maxWidth: 760 }}>
-              <div className="info-box" style={{ marginBottom: 32, fontSize: 18 }}>
+              <div className="article-lead" style={{ marginBottom: 32 }}>
                 <strong>🪄 故事开始</strong>
                 <p style={{ marginTop: 8 }}>{article.lead}</p>
               </div>
+
+              {IMAGES_READY && heroImg && (
+                <Figure asset={heroImg} className="article-hero-figure" showCaption />
+              )}
 
               {article.sections.map((sec, i) => (
                 <section key={i} id={`sec-${i}`}>
@@ -66,12 +80,12 @@ export default function ArticleDetail() {
                 <p style={{ fontSize: 17, fontWeight: 700 }}>{article.funFact}</p>
               </div>
 
-              <div style={{ marginTop: 36, padding: 24, background: '#F5F7FA', borderRadius: 20 }}>
-                <h4 style={{ fontSize: 16, marginBottom: 10 }}>📚 参考资料</h4>
+              <div className="refs-box" style={{ marginTop: 36 }}>
+                <h4 style={{ fontSize: 15, marginBottom: 10 }}>📚 参考资料</h4>
                 <ul style={{ paddingLeft: 20 }}>
-                  {article.references.map((r, i) => <li key={i} style={{ fontSize: 14, color: 'var(--muted)' }}>{r}</li>)}
+                  {article.references.map((r, i) => <li key={i} style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{r}</li>)}
                 </ul>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10 }}>本文内容面向儿童科普，力求科学准确；如有健康疑问，请咨询专业医生。</p>
+                <p style={{ fontSize: 12, color: 'var(--ink-soft)', marginTop: 10 }}>本文内容面向儿童科普，力求科学准确；如有健康疑问，请咨询专业医生。</p>
               </div>
 
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 32 }}>
@@ -80,14 +94,14 @@ export default function ArticleDetail() {
                 {topic && <Link to={`/topic/${topic.id}`} className="btn btn-outline btn-sm">返回主题馆</Link>}
               </div>
 
-              {nextChapter && (
-                <Link to={`/article/${nextChapter.articleId}`} className="card card-hover" style={{ display: 'block', marginTop: 40 }}>
-                  <div style={{ fontSize: 13, color: 'var(--primary)', fontWeight: 800 }}>下一章 →</div>
-                  <h3 style={{ fontSize: 20, marginTop: 8 }}>{nextChapter.emoji} {nextChapter.title}</h3>
+              {nextArticle && (
+                <Link to={`/article/${nextArticle.id}`} className="next-teaser">
+                  <div className="kicker">下一章 →</div>
+                  <h3>{nextArticle.emoji} {nextArticle.title}</h3>
                 </Link>
               )}
 
-              {chapter && !nextChapter && (
+              {isLastInTopic && (
                 <div style={{ marginTop: 40 }}>
                   <Link to={`/topic/${topic?.id}`} className="btn btn-primary">🎓 完成本主题，去闯关</Link>
                 </div>
@@ -96,13 +110,13 @@ export default function ArticleDetail() {
 
             <aside className="article-sidebar">
               <div className="card" style={{ padding: 20 }}>
-                <h4 style={{ fontSize: 15, marginBottom: 12 }}>📑 本章导航</h4>
+                <h4 className="side-head">📑 本章导航</h4>
                 <div className="toc">
                   {article.sections.map((s, i) => <a key={i} href={`#sec-${i}`}>{s.heading}</a>)}
                 </div>
               </div>
               <div className="card" style={{ padding: 20, marginTop: 16 }}>
-                <h4 style={{ fontSize: 15, marginBottom: 12 }}>🗂️ 探索其他主题</h4>
+                <h4 className="side-head">🗂️ 探索其他主题</h4>
                 <div className="toc">
                   {topics.filter((t) => t.id !== article.topicId).slice(0, 6).map((t) => (
                     <Link key={t.id} to={`/topic/${t.id}`}>{t.emoji} {t.title}</Link>

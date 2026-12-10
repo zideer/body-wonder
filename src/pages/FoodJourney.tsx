@@ -37,7 +37,10 @@ export default function FoodJourney() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '主题馆', to: '/topics' }, { label: '消化系统', to: '/topic/digestive' }, { label: '食物旅行记' }]} />
-          <span className="eyebrow">🍎 核心互动功能</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🍎</span>
+            <span className="eyebrow">食物旅行记 · THE JOURNEY</span>
+          </div>
           <h1>食物在人体内的旅行</h1>
           <p>假设你刚吃下一口苹果。跟着这颗小小的苹果块，走完从嘴巴到肠道的奇妙冒险吧！</p>
         </div>
@@ -45,7 +48,14 @@ export default function FoodJourney() {
 
       <section className="section">
         <div className="container">
-          <div className="journey-track">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">THE JOURNEY / {String(stops.length).padStart(2, '0')} STOPS</div>
+              <h2>从嘴巴到终点</h2>
+            </div>
+            <div className="side">约 24 – 72 小时</div>
+          </div>
+          <div className="journey-track" style={{ marginTop: 24 }}>
             {stops.map((stop, i) => (
               <button key={stop.id} className={`journey-stop${i === idx ? ' active' : ''}`} onClick={() => setIdx(i)}>
                 {stop.emoji} {stop.name}

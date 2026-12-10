@@ -21,7 +21,10 @@ export default function Badges() {
       <div className="page-hero">
         <div className="container">
           <Breadcrumb items={[{ label: '我的探险徽章' }]} />
-          <span className="eyebrow">🏅 我的探险徽章</span>
+          <div className="hero-kicker-row">
+            <span className="hero-emoji">🏅</span>
+            <span className="eyebrow">我的探险徽章 · ACHIEVEMENTS</span>
+          </div>
           <h1>收集星星，解锁成就！</h1>
           <p>每阅读一篇文章、每答对一道题、每完成一个实验，都能获得星星。继续探索，解锁所有徽章吧！</p>
           <div style={{ display: 'flex', gap: 12, marginTop: 20, flexWrap: 'wrap' }}>
@@ -35,7 +38,14 @@ export default function Badges() {
 
       <section className="section">
         <div className="container">
-          <div className="badge-grid">
+          <div className="sec-head">
+            <div>
+              <div className="kicker">BADGE WALL / {String(badgeDefs.length).padStart(2, '0')}</div>
+              <h2>我的徽章墙</h2>
+            </div>
+            <div className="side">已解锁 {badgeDefs.filter((b) => b.test(progress)).length} / {badgeDefs.length}</div>
+          </div>
+          <div className="badge-grid" style={{ marginTop: 28 }}>
             {badgeDefs.map((b) => {
               const earned = b.test(progress)
               return (
@@ -43,7 +53,7 @@ export default function Badges() {
                   <div className="icon">{b.icon}</div>
                   <h4>{b.name}</h4>
                   <p>{b.desc}</p>
-                  <div style={{ marginTop: 8, fontSize: 12, fontWeight: 800, color: earned ? '#1B7A3D' : 'var(--muted)' }}>
+                  <div style={{ marginTop: 8, fontSize: 11, fontWeight: 900, letterSpacing: '0.1em', color: earned ? '#1B7A3D' : 'var(--ink-stamp)' }}>
                     {earned ? '✅ 已解锁' : '🔒 未解锁'}
                   </div>
                 </div>

@@ -1,12 +1,12 @@
 import type { Topic } from './types'
 
-// 12 大探索主题馆，每个主题 8 个章节，共 96 个知识探索章节。
+// 12 大探索主题馆，每个主题 11 个章节，共 132 个知识探索章节。
 export const topics: Topic[] = [
   {
     id: 'life-origin',
     number: '01',
     title: '生命从哪里来？',
-    subtitle: '生命的诞生',
+    subtitle: '生命的诞生与成长',
     description: '从一个小小的细胞开始，一个新生命如何奇迹般地诞生？跟随受精卵的脚步，看看十个月里发生了哪些不可思议的变化。',
     emoji: '🌱',
     color: '#FF6B9D',
@@ -21,6 +21,9 @@ export const topics: Topic[] = [
       { id: 'life-06', title: '宝宝如何来到这个世界？', articleId: 'a-life-06', emoji: '👶' },
       { id: 'life-07', title: '新生儿的第一个世界', articleId: 'a-life-07', emoji: '🌍' },
       { id: 'life-08', title: '双胞胎是怎样诞生的？', articleId: 'a-life-08', emoji: '👯' },
+      { id: 'life-09', title: '遗传：你像谁？', articleId: 'a-life-09', emoji: '🧬' },
+      { id: 'life-10', title: '胎盘：生命的补给站', articleId: 'a-life-10', emoji: '🔗' },
+      { id: 'life-11', title: '羊水：宝宝的保护池', articleId: 'a-life-11', emoji: '💧' },
     ],
   },
   {
@@ -41,6 +44,9 @@ export const topics: Topic[] = [
       { id: 'brain-06', title: '神经元怎样传递信息？', articleId: 'a-brain-06', emoji: '⚡' },
       { id: 'brain-07', title: '为什么会有快乐、悲伤和害怕？', articleId: 'a-brain-07', emoji: '🎭' },
       { id: 'brain-08', title: '反射动作为什么比思考还快？', articleId: 'a-brain-08', emoji: '⚡' },
+      { id: 'brain-09', title: '大脑皮层：思考的外衣', articleId: 'a-brain-09', emoji: '🧠' },
+      { id: 'brain-10', title: '多巴胺与快乐', articleId: 'a-brain-10', emoji: '😊' },
+      { id: 'brain-11', title: '学习如何改变大脑', articleId: 'a-brain-11', emoji: '🌱' },
     ],
   },
   {
@@ -61,6 +67,9 @@ export const topics: Topic[] = [
       { id: 'heart-06', title: '为什么运动时心跳会加快？', articleId: 'a-heart-06', emoji: '🏃' },
       { id: 'heart-07', title: '为什么伤口会流血？', articleId: 'a-heart-07', emoji: '🩹' },
       { id: 'heart-08', title: '血型是怎么回事？', articleId: 'a-heart-08', emoji: '🏷️' },
+      { id: 'heart-09', title: '心肌：不知疲倦的肌肉', articleId: 'a-heart-09', emoji: '💪' },
+      { id: 'heart-10', title: '心脏的电活动', articleId: 'a-heart-10', emoji: '⚡' },
+      { id: 'heart-11', title: '血浆：血液的河流', articleId: 'a-heart-11', emoji: '🌊' },
     ],
   },
   {
@@ -81,6 +90,9 @@ export const topics: Topic[] = [
       { id: 'lung-06', title: '为什么打哈欠？', articleId: 'a-lung-06', emoji: '🥱' },
       { id: 'lung-07', title: '为什么会打喷嚏？', articleId: 'a-lung-07', emoji: '🤧' },
       { id: 'lung-08', title: '憋气为什么不能太久？', articleId: 'a-lung-08', emoji: '⏱️' },
+      { id: 'lung-09', title: '咽喉：空气的关卡', articleId: 'a-lung-09', emoji: '🚪' },
+      { id: 'lung-10', title: '膈肌：呼吸的主力', articleId: 'a-lung-10', emoji: '🫁' },
+      { id: 'lung-11', title: '呼吸如何被调节', articleId: 'a-lung-11', emoji: '⚙️' },
     ],
   },
   {
@@ -102,6 +114,9 @@ export const topics: Topic[] = [
       { id: 'digest-06', title: '为什么会放屁？', articleId: 'a-digest-06', emoji: '💨' },
       { id: 'digest-07', title: '打嗝是怎么回事？', articleId: 'a-digest-07', emoji: '🫧' },
       { id: 'digest-08', title: '便便是怎样形成的？', articleId: 'a-digest-08', emoji: '💩' },
+      { id: 'digest-09', title: '牙齿：消化的第一道工具', articleId: 'a-digest-09', emoji: '🦷' },
+      { id: 'digest-10', title: '肠道菌群：看不见的伙伴', articleId: 'a-digest-10', emoji: '🦠' },
+      { id: 'digest-11', title: '营养吸收的旅程', articleId: 'a-digest-11', emoji: '🥗' },
     ],
   },
   {
@@ -122,6 +137,9 @@ export const topics: Topic[] = [
       { id: 'bone-06', title: '为什么会抽筋？', articleId: 'a-bone-06', emoji: '🦵' },
       { id: 'bone-07', title: '骨折后骨头如何愈合？', articleId: 'a-bone-07', emoji: '🩼' },
       { id: 'bone-08', title: '为什么运动能够让身体更强壮？', articleId: 'a-bone-08', emoji: '🏋️' },
+      { id: 'bone-09', title: '骨髓：造血的工厂', articleId: 'a-bone-09', emoji: '🏭' },
+      { id: 'bone-10', title: '软骨与韧带', articleId: 'a-bone-10', emoji: '🧵' },
+      { id: 'bone-11', title: '骨骼如何生长', articleId: 'a-bone-11', emoji: '📏' },
     ],
   },
   {
@@ -132,7 +150,7 @@ export const topics: Topic[] = [
     description: '眼睛、耳朵、鼻子、舌头和皮肤，是我们认识世界的五扇窗。它们如何把光、声音、气味和味道变成大脑能懂的信号？',
     emoji: '👀',
     color: '#06B6D4',
-    gradient: "linear-gradient(135deg, #06B6D4 0%, #67E8F9 100%)",
+    gradient: 'linear-gradient(135deg, #06B6D4 0%, #67E8F9 100%)',
     chapters: [
       { id: 'sense-01', title: '眼睛如何看见世界？', articleId: 'a-sense-01', emoji: '👁️' },
       { id: 'sense-02', title: '为什么瞳孔会变大变小？', articleId: 'a-sense-02', emoji: '🔵' },
@@ -142,6 +160,9 @@ export const topics: Topic[] = [
       { id: 'sense-06', title: '皮肤怎样感知冷热？', articleId: 'a-sense-06', emoji: '🌡️' },
       { id: 'sense-07', title: '为什么会晕车？', articleId: 'a-sense-07', emoji: '🚗' },
       { id: 'sense-08', title: '为什么闭上眼睛还能感知方向？', articleId: 'a-sense-08', emoji: '🧭' },
+      { id: 'sense-09', title: '视网膜：成像的底片', articleId: 'a-sense-09', emoji: '🎞️' },
+      { id: 'sense-10', title: '听小骨：声音的放大器', articleId: 'a-sense-10', emoji: '🔊' },
+      { id: 'sense-11', title: '味蕾与嗅觉的配合', articleId: 'a-sense-11', emoji: '🍋' },
     ],
   },
   {
@@ -162,6 +183,9 @@ export const topics: Topic[] = [
       { id: 'skin-06', title: '伤口如何结痂？', articleId: 'a-skin-06', emoji: '🩹' },
       { id: 'skin-07', title: '皮肤怎样保护我们？', articleId: 'a-skin-07', emoji: '🛡️' },
       { id: 'skin-08', title: '指纹为什么每个人都不同？', articleId: 'a-skin-08', emoji: '🔍' },
+      { id: 'skin-09', title: '黑色素：皮肤的遮阳伞', articleId: 'a-skin-09', emoji: '🌂' },
+      { id: 'skin-10', title: '汗腺与体温调节', articleId: 'a-skin-10', emoji: '🌡️' },
+      { id: 'skin-11', title: '皮脂腺与毛囊', articleId: 'a-skin-11', emoji: '🫧' },
     ],
   },
   {
@@ -182,6 +206,9 @@ export const topics: Topic[] = [
       { id: 'immune-06', title: '为什么需要洗手？', articleId: 'a-immune-06', emoji: '🧼' },
       { id: 'immune-07', title: '伤口为什么会发炎？', articleId: 'a-immune-07', emoji: '🔥' },
       { id: 'immune-08', title: '身体怎样记住曾经遇到的病原体？', articleId: 'a-immune-08', emoji: '🧠' },
+      { id: 'immune-09', title: '先天免疫与适应性免疫', articleId: 'a-immune-09', emoji: '🛡️' },
+      { id: 'immune-10', title: '淋巴结：免疫的哨所', articleId: 'a-immune-10', emoji: '🔎' },
+      { id: 'immune-11', title: '炎症：身体的警报', articleId: 'a-immune-11', emoji: '🚨' },
     ],
   },
   {
@@ -202,6 +229,9 @@ export const topics: Topic[] = [
       { id: 'sleep-06', title: '为什么有时候一觉醒来长高了？', articleId: 'a-sleep-06', emoji: '📏' },
       { id: 'sleep-07', title: '熬夜对身体有什么影响？', articleId: 'a-sleep-07', emoji: '🌙' },
       { id: 'sleep-08', title: '为什么睡眠不足容易忘事？', articleId: 'a-sleep-08', emoji: '📝' },
+      { id: 'sleep-09', title: '昼夜节律：身体的时钟', articleId: 'a-sleep-09', emoji: '⏰' },
+      { id: 'sleep-10', title: '睡眠与记忆整理', articleId: 'a-sleep-10', emoji: '📚' },
+      { id: 'sleep-11', title: '午睡的好处', articleId: 'a-sleep-11', emoji: '☀️' },
     ],
   },
   {
@@ -222,6 +252,9 @@ export const topics: Topic[] = [
       { id: 'grow-06', title: '为什么声音会变化？', articleId: 'a-grow-06', emoji: '🎤' },
       { id: 'grow-07', title: '为什么每个人长得不一样？', articleId: 'a-grow-07', emoji: '🎨' },
       { id: 'grow-08', title: '人为什么会变老？', articleId: 'a-grow-08', emoji: '👵' },
+      { id: 'grow-09', title: '婴儿期与儿童期', articleId: 'a-grow-09', emoji: '🧒' },
+      { id: 'grow-10', title: '身高与遗传', articleId: 'a-grow-10', emoji: '🧬' },
+      { id: 'grow-11', title: '身体差异与自我接纳', articleId: 'a-grow-11', emoji: '🌈' },
     ],
   },
   {
@@ -243,6 +276,9 @@ export const topics: Topic[] = [
       { id: 'organ-06', title: '甲状腺：身体代谢的调节器', articleId: 'a-organ-06', emoji: '⚙️' },
       { id: 'organ-07', title: '淋巴系统：身体里的另一套运输网络', articleId: 'a-organ-07', emoji: '🌐' },
       { id: 'organ-08', title: '横膈膜：呼吸背后的重要帮手', articleId: 'a-organ-08', emoji: '🫁' },
+      { id: 'organ-09', title: '肾上腺：应急小能手', articleId: 'a-organ-09', emoji: '⚡' },
+      { id: 'organ-10', title: '胸腺：免疫训练营', articleId: 'a-organ-10', emoji: '🎓' },
+      { id: 'organ-11', title: '器官如何团队合作', articleId: 'a-organ-11', emoji: '🤝' },
     ],
   },
 ]

@@ -31,6 +31,8 @@ export default function Header() {
           <span className="logo-text">奇妙人体探险家<small>BODY WONDER</small></span>
         </Link>
 
+        <span className="header-issue">第 02 期</span>
+
         <nav className={`main-nav${open ? ' open' : ''}`}>
           {navItems.map((item) => (
             <NavLink

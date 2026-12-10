@@ -10,10 +10,14 @@ export default function ArticleCard({ article, topic }: { article: Article; topi
       <div className="thumb" style={{ background: `linear-gradient(135deg, ${tint}, #fff)` }}>
         <span>{article.emoji}</span>
       </div>
+      <div className="kicker">
+        {topic ? `${topic.title} · 第 ${article.chapterIndex} 章` : `第 ${article.chapterIndex} 章`}
+      </div>
       <h3>{article.title}</h3>
+      <p className="excerpt">{article.lead}</p>
       <div className="meta">
         <span>⏱ {article.readMinutes} 分钟</span>
-        {topic && <span>· {topic.title}</span>}
+        <span>阅读 →</span>
       </div>
     </Link>
   )
