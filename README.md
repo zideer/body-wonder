@@ -64,17 +64,17 @@ npm run build
 npm run preview
 ```
 
-> 若本地构建时提示清理 `dist` 超时（沙箱安全删除限制），先手动 `rm -rf dist` 再构建即可。GitHub Actions 环境不受影响。
+> 若本地构建时提示清理 `dist` 超时（沙箱安全删除限制），先手动 `rm -rf dist` 再构建即可。自动化工作流环境不受影响。
 
-## 部署（GitHub Pages）
+## 部署（静态站点托管）
 
-项目已配置 GitHub Pages 自动部署（`.github/workflows/deploy.yml`）。
+项目已配置静态站点托管自动部署（`.github/workflows/deploy.yml`）。
 
 1. 推送代码到 `main` 分支
-2. 仓库 Settings → Pages → Source 设为 GitHub Actions
+2. 仓库 Settings → Pages → Source 设为自动化工作流
 3. 等待 Actions 完成
 
-> 使用 HashRouter 路由，兼容 GitHub Pages 子路径静态托管。Vite `base` 已设为 `/body-wonder/`。
+> 使用 HashRouter 路由，兼容子路径静态托管。Vite `base` 已设为 `/body-wonder/`。
 
 ## 技术栈
 
